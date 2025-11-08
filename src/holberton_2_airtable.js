@@ -159,10 +159,34 @@ async function run() {
   const cohorts = await getAllCohorts();
   console.log(`Found ${cohorts.length} cohorts.`);
 
+  // Deduplicate cohorts by name.
+  const uniqueCohorts = [];
+  const seen = new Set();
+
   for (const cohort of cohorts) {
-    console.log(`\x1b[33m\nProcessing cohort: ${formatCohortName(cohort)}\x1b[0m`);
+    const name = formatCohortName(cohort);
+
+    if (!seen.has(name)) {
+      seen.add(name);
+      uniqueCohorts.push(cohort);
+    }
+  }
+
+  console.log(`After deduplication: ${uniqueCohorts.length} unique cohorts.`);
+
+  for (const cohort of uniqueCohorts) {
+    const cohortName = formatCohortName(cohort);
+
+    console.log(`\x1b[33m\nProcessing cohort: ${cohortName}\x1b[0m`);
 
     const students = await getCohortStudents(cohort.id);
+
+    // Skip cohort if empty.
+    if (!students || students.length === 0) {
+      console.log(`→ No students found. Skipping ${cohortName}.`);
+      continue;
+    }
+
     console.log(`→ ${students.length} students found.`);
 
     const detailedRecords = [];
@@ -207,7 +231,7 @@ async function run() {
     await createRecords(detailedRecords);
 
     // Success message in green.
-    console.log(`\n\x1b[32mCohort ${formatCohortName(cohort)} synced successfully!\x1b[0m`);
+    console.log(`\n\x1b[32mCohort ${cohortName} synced successfully!\x1b[0m`);
 
     await delay(1500);
   }
