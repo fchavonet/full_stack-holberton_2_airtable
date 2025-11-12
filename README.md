@@ -58,7 +58,7 @@ npm install
 # Holberton School Intranet API.
 HOLBERTON_API_KEY=your_holberton_api_key
 HOLBERTON_API_SECRET=your_holberton_api_secret
-HOLBERTON_API_HOST=api.holbertonschool.com
+HOLBERTON_API_HOST=intranet.hbtn.io
 
 # Airtable API.
 AIRTABLE_API_KEY=your_airtable_api_key
