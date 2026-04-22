@@ -155,15 +155,32 @@ function mapStudentToAirtableFields(student, cohort, progressInfo) {
 async function run() {
   console.log("\x1b[34m\nStarting Holberton 2 Airtable sync...\n\x1b[0m");
 
+  // Campus filter from CLI: npm run start -- CAMPUS
+  const selectedCampus = process.argv[2]?.trim().toUpperCase();
+
   // Fetch all cohorts.
   const cohorts = await getAllCohorts();
   console.log(`Found ${cohorts.length} cohorts.`);
+
+  // Filter cohorts by campus if provided.
+  const filteredCohorts = selectedCampus
+    ? cohorts.filter(
+      (cohort) =>
+        cohort?.school_location?.short_name?.trim().toUpperCase() === selectedCampus
+    )
+    : cohorts;
+
+  if (selectedCampus) {
+    console.log(
+      `After campus filter (${selectedCampus}): ${filteredCohorts.length} cohorts.`
+    );
+  }
 
   // Deduplicate cohorts by name.
   const uniqueCohorts = [];
   const seen = new Set();
 
-  for (const cohort of cohorts) {
+  for (const cohort of filteredCohorts) {
     const name = formatCohortName(cohort);
 
     if (!seen.has(name)) {

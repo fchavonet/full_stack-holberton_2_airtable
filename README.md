@@ -63,7 +63,7 @@ HOLBERTON_API_HOST=intranet.hbtn.io
 # Airtable API.
 AIRTABLE_API_KEY=your_airtable_api_key
 AIRTABLE_BASE_ID=your_airtable_base_id
-AIRTABLE_TABLE_NAME=your_airtable_table_name
+AIRTABLE_TABLE_ID=your_airtable_table_name
 ```
 
 5. Create a new Airtable Base (or use an existing one).
@@ -96,8 +96,10 @@ AIRTABLE_TABLE_NAME=your_airtable_table_name
 1. Run the synchronization script:
 
 ```
-npm run start
+npm run start -- <CAMPUS>
 ```
+
+> Replace `<CAMPUS>`by the campus shortname (ex: Dijon = DIJ).
 
 2. The script will:
 - Fetch all cohorts from Holberton.
