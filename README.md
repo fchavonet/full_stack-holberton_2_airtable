@@ -63,7 +63,7 @@ HOLBERTON_API_HOST=intranet.hbtn.io
 # Airtable API.
 AIRTABLE_API_KEY=your_airtable_api_key
 AIRTABLE_BASE_ID=your_airtable_base_id
-AIRTABLE_TABLE_ID=your_airtable_table_name
+AIRTABLE_TABLE_ID=your_airtable_table_id
 ```
 
 5. Create a new Airtable Base (or use an existing one).
